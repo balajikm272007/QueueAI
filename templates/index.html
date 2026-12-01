@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueAI · Smart Queue & Token System</title>
+  <!-- Google Font & Font Awesome for clean icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== NAVIGATION ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-robot logo-icon"></i>
+        <span class="logo-text">Queue<span class="highlight">AI</span></span>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="badge"><i class="fas fa-bolt"></i> AI-powered queues</span>
+        <h1>Skip the wait.<br />Get your token <span class="gradient-text">smarter</span>.</h1>
+        <p>
+          QueueAI predicts waiting times, manages virtual tokens, and keeps your
+          customers moving — no more crowded lobbies or guesswork.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary btn-large" id="generateTokenBtn">
+            <i class="fas fa-ticket-alt"></i> Generate Token
+          </button>
+          <button class="btn-ghost btn-large" id="learnMoreBtn">
+            <i class="fas fa-play-circle"></i> How it works
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2.4k+</strong> tokens today</div>
+          <div><strong>~6 min</strong> avg. wait</div>
+          <div><strong>98%</strong> accuracy</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="queue-card">
+          <div class="queue-card-header">
+            <span><i class="fas fa-users"></i> Live queue</span>
+            <span class="live-dot"></span>
+          </div>
+          <div class="queue-preview">
+            <div class="queue-row"><span class="token">A-102</span> <span class="status serving">Serving</span></div>
+            <div class="queue-row"><span class="token">A-103</span> <span class="status next">Next · 2 min</span></div>
+            <div class="queue-row"><span class="token">A-104</span> <span class="status waiting">5 min</span></div>
+            <div class="queue-row"><span class="token">A-105</span> <span class="status waiting">7 min</span></div>
+          </div>
+          <div class="queue-ai">
+            <i class="fas fa-brain"></i> AI predicts 6 min wait
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES / SERVICES ========== -->
+  <section class="features" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why QueueAI</span>
+        <h2>Built for modern queues</h2>
+        <p>Everything you need to manage lines, tokens, and waiting time — powered by AI.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-clock"></i></div>
+          <h3>AI Wait Prediction</h3>
+          <p>Machine learning models forecast waiting times with 98% accuracy, so customers plan better.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-qrcode"></i></div>
+          <h3>Digital Tokens</h3>
+          <p>Generate, share, and track tokens digitally — no paper, no lost tickets, no confusion.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Live Queue Tracking</h3>
+          <p>See real-time queue position and progress from any device, anywhere.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-bell"></i></div>
+          <h3>Smart Notifications</h3>
+          <p>Get alerts when your turn is near — via SMS, email, or push notification.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure & Reliable</h3>
+          <p>End-to-end encryption and 99.9% uptime guarantee keep your data safe.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Fully Responsive</h3>
+          <p>Works seamlessly on mobile, tablet, and desktop — no extra app needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI PREDICTION & LIVE PREVIEW ========== -->
+  <section class="prediction-section" id="about">
+    <div class="container prediction-grid">
+      <div class="prediction-text">
+        <span class="section-tag">AI-powered insight</span>
+        <h2>Know your wait <br /><span class="gradient-text">before you arrive</span></h2>
+        <p>
+          Our AI analyzes historical data, current queue length, service speed, and
+          peak hours to give you an accurate waiting time — updated every 30 seconds.
+        </p>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i> Real-time queue length</li>
+          <li><i class="fas fa-check-circle"></i> Service rate monitoring</li>
+          <li><i class="fas fa-check-circle"></i> Peak-hour forecasting</li>
+        </ul>
+        <button class="btn-primary" id="seePredictionBtn">See live prediction <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="prediction-card">
+        <div class="card-header">
+          <span><i class="fas fa-chart-pie"></i> Waiting time forecast</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="prediction-graph">
+          <div class="graph-bars">
+            <div class="bar" style="height: 30%"></div>
+            <div class="bar" style="height: 55%"></div>
+            <div class="bar" style="height: 80%"></div>
+            <div class="bar" style="height: 45%"></div>
+            <div class="bar" style="height: 70%"></div>
+            <div class="bar" style="height: 90%"></div>
+            <div class="bar" style="height: 60%"></div>
+          </div>
+          <div class="graph-labels">
+            <span>10am</span><span>12pm</span><span>2pm</span><span>4pm</span><span>6pm</span>
+          </div>
+        </div>
+        <div class="prediction-footer">
+          <div><i class="fas fa-clock"></i> Current wait: <strong>~6 min</strong></div>
+          <div class="ai-confidence">AI confidence 98%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIVE QUEUE TRACKING PREVIEW (extra) ========== -->
+  <section class="live-queue-section">
+    <div class="container">
+      <div class="live-queue-card">
+        <div class="live-header">
+          <h3><i class="fas fa-sync-alt fa-spin"></i> Live queue tracking</h3>
+          <span class="live-dot"></span>
+        </div>
+        <div class="live-body">
+          <div class="queue-stat"><span>Now serving</span><strong>A-102</strong></div>
+          <div class="queue-stat"><span>Your token</span><strong>A-105</strong></div>
+          <div class="queue-stat"><span>Estimated wait</span><strong>7 min</strong></div>
+          <div class="queue-stat"><span>People ahead</span><strong>3</strong></div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 60%"></div>
+        </div>
+        <p class="live-note"><i class="fas fa-info-circle"></i> This is a preview. Sign in for real-time updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contact">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fas fa-robot logo-icon"></i>
+          <span class="logo-text">Queue<span class="highlight">AI</span></span>
+        </div>
+        <p>Smart queues, smarter waiting. AI-powered token management for modern businesses.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">API</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 QueueAI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Simple toast for button feedback -->
+  <div id="toast" class="toast">Welcome! This is a demo.</div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
