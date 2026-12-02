@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard • QueueAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: radial-gradient(circle at top, #151c3b 0%, #090d1e 65%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 2.5rem;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+            background: rgba(9, 13, 30, 0.85);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            display: grid;
+            place-items: center;
+            color: #818cf8;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.92rem;
+        }
+        .user-tag { color: #cbd5e1; font-weight: 500; }
+        .btn-logout {
+            padding: 0.5rem 0.95rem;
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.12);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-logout:hover { background: rgba(99, 102, 241, 0.25); }
+        .container {
+            max-width: 760px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        .card {
+            background: #11162d;
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 18px;
+            padding: 2.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .flash {
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            color: #c7d2fe;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.92rem;
+        }
+        .token-header { text-align: center; }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #818cf8;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .token-number {
+            font-size: 3.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0.6rem 0;
+        }
+        .token-meta { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.75rem; }
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .stat-box {
+            background: #0b0f22;
+            border: 1px solid #263054;
+            border-radius: 12px;
+            padding: 1.15rem;
+            text-align: center;
+        }
+        .stat-box span {
+            display: block;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-bottom: 0.35rem;
+        }
+        .stat-box strong { font-size: 1.45rem; color: #f8fafc; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #263054;
+            background: #0b0f22;
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+        select:focus { outline: none; border-color: #6366f1; }
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary:hover { opacity: 0.94; }
+        .actions-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .btn-danger {
+            padding: 0.7rem 1.35rem;
+            border-radius: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            background: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
+        .btn-refresh {
+            padding: 0.7rem 1.35rem;
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            background: rgba(99, 102, 241, 0.14);
+            color: #c7d2fe;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .top-bar { padding: 1rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon"><i class="fas fa-robot"></i></span>
+            <span>QueueAI</span>
+        </a>
+        <div class="nav-right">
+            <span class="user-tag"><i class="fas fa-user-circle"></i> {{ user_name }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if token %}
+            <div class="card token-header">
+                <div class="pill"><i class="fas fa-ticket-alt"></i> Active Digital Token</div>
+                <div class="token-number">#{{ token['token_number'] }}</div>
+                <p class="token-meta">
+                    Service: <strong>{{ token['service_type'] }}</strong> &nbsp;•&nbsp;
+                    Status: <span class="status-badge">{{ token['status'] }}</span>
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span>Now Serving</span>
+                        <strong>{{ '#' ~ now_serving if now_serving != 'None' else 'None' }}</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>People Ahead</span>
+                        <strong>{{ people_ahead }}</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>AI Est. Wait</span>
+                        <strong>{{ wait_time }} min</strong>
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    <a href="{{ url_for('dashboard') }}" class="btn-refresh"><i class="fas fa-sync-alt"></i> Refresh Status</a>
+                    {% if token['status'] == 'waiting' %}
+                        <form action="{{ url_for('cancel_queue', queue_id=token['id']) }}" method="POST" style="margin:0;">
+                            <button type="submit" class="btn-danger"><i class="fas fa-times-circle"></i> Leave Queue</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="pill" style="margin-bottom: 0.9rem;"><i class="fas fa-bolt"></i> AI-Powered Queue</div>
+                <h1 style="margin: 0 0 0.5rem; font-size: 1.65rem;">Get Your Smart Token</h1>
+                <p style="color: #94a3b8; margin: 0 0 1.6rem;">Choose a service desk below to reserve your spot and view your AI-predicted wait time.</p>
+
+                <form action="{{ url_for('join_queue') }}" method="POST">
+                    <label for="service_type">Select Service Category</label>
+                    <select id="service_type" name="service_type">
+                        <option value="General">General Inquiry (~5 min / person)</option>
+                        <option value="Billing">Billing &amp; Payments (~8 min / person)</option>
+                        <option value="Support">Technical Support (~12 min / person)</option>
+                        <option value="Consultation">Specialist Consultation (~15 min / person)</option>
+                    </select>
+                    <button type="submit" class="btn-primary"><i class="fas fa-ticket-alt"></i> Generate Queue Token</button>
+                </form>
+            </div>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

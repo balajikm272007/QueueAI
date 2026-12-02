@@ -1,12 +1,11 @@
 /* ============================================================
    QueueAI – script.js
-   Beginner-friendly JavaScript for the QueueAI homepage.
-   Handles: mobile menu, toasts, smooth scrolling, active
-   nav links, navbar scroll effect, and a demo token generator.
+   Connected to Flask backend routes (/login, /register,
+   /dashboard, and /api/queue-status).
    ============================================================ */
 
 /* ------------------------------------------------------------
-   1. GRAB ALL ELEMENTS WE NEED
+1. GRAB ALL ELEMENTS WE NEED
    ------------------------------------------------------------ */
 const navbar        = document.getElementById('navbar');
 const hamburgerBtn  = document.getElementById('hamburgerBtn');
@@ -21,16 +20,16 @@ const seePredictionBtn = document.getElementById('seePredictionBtn');
 
 
 /* ------------------------------------------------------------
-   2. TOAST NOTIFICATION HELPER
+2. TOAST NOTIFICATION HELPER
    Shows the #toast element for a few seconds, then hides it.
    ------------------------------------------------------------ */
 let toastTimer;
 
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
 
-  // Reset the timer each time a new toast is shown
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
@@ -39,55 +38,51 @@ function showToast(message) {
 
 
 /* ------------------------------------------------------------
-   3. MOBILE NAVIGATION (HAMBURGER MENU)
+3. MOBILE NAVIGATION (HAMBURGER MENU)
    ------------------------------------------------------------ */
-
-// Toggle the menu open/closed and swap the icon
-hamburgerBtn.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-
-  const icon = hamburgerBtn.querySelector('i');
-  if (navLinks.classList.contains('open')) {
-    icon.classList.remove('fa-bars');
-    icon.classList.add('fa-times');
-  } else {
-    icon.classList.remove('fa-times');
-    icon.classList.add('fa-bars');
-  }
-});
-
-// Close the mobile menu when a nav link is clicked
-navLinks.querySelectorAll('.nav-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
+if (hamburgerBtn && navLinks) {
+  hamburgerBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
 
     const icon = hamburgerBtn.querySelector('i');
-    icon.classList.remove('fa-times');
-    icon.classList.add('fa-bars');
+    if (icon) {
+      icon.classList.toggle('fa-bars', !navLinks.classList.contains('open'));
+      icon.classList.toggle('fa-times', navLinks.classList.contains('open'));
+    }
   });
-});
 
-// Close the mobile menu when the Escape key is pressed
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    navLinks.classList.remove('open');
+  navLinks.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
 
-    const icon = hamburgerBtn.querySelector('i');
-    icon.classList.remove('fa-times');
-    icon.classList.add('fa-bars');
-  }
-});
+      const icon = hamburgerBtn.querySelector('i');
+      if (icon) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      navLinks.classList.remove('open');
+
+      const icon = hamburgerBtn.querySelector('i');
+      if (icon) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    }
+  });
+}
 
 
 /* ------------------------------------------------------------
-   4. SMOOTH SCROLLING FOR ALL IN-PAGE LINKS
-   Works for every <a href="#section"> on the page.
+4. SMOOTH SCROLLING FOR ALL IN-PAGE LINKS
    ------------------------------------------------------------ */
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', function (event) {
     const targetId = this.getAttribute('href');
-
-    // Ignore empty or bare "#" links
     if (!targetId || targetId === '#') return;
 
     const target = document.querySelector(targetId);
@@ -100,104 +95,116 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 
 /* ------------------------------------------------------------
-   5. NAVBAR BACKGROUND ON SCROLL
+5. NAVBAR BACKGROUND ON SCROLL
    ------------------------------------------------------------ */
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 30) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
+if (navbar) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+}
 
 
 /* ------------------------------------------------------------
-   6. HIGHLIGHT THE ACTIVE NAV LINK WHILE SCROLLING
+6. HIGHLIGHT THE ACTIVE NAV LINK WHILE SCROLLING
    ------------------------------------------------------------ */
 const sections = document.querySelectorAll('section[id], footer[id]');
 const navItems = document.querySelectorAll('.nav-link');
 
-window.addEventListener('scroll', () => {
-  let currentId = '';
+if (sections.length > 0 && navItems.length > 0) {
+  window.addEventListener('scroll', () => {
+    let currentId = '';
 
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 120; // offset for fixed navbar
-    if (window.scrollY >= sectionTop) {
-      currentId = section.getAttribute('id');
-    }
-  });
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 120;
+      if (window.scrollY >= sectionTop) {
+        currentId = section.getAttribute('id');
+      }
+    });
 
-  navItems.forEach((link) => {
-    link.classList.toggle(
-      'active',
-      link.getAttribute('href') === '#' + currentId
-    );
+    navItems.forEach((link) => {
+      link.classList.toggle(
+        'active',
+        link.getAttribute('href') === '#' + currentId
+      );
+    });
   });
-});
+}
 
 
 /* ------------------------------------------------------------
-   7. BUTTON CLICK EVENTS
+7. BACKEND NAVIGATION & LIVE AI PREDICTION EVENTS
    ------------------------------------------------------------ */
 
 // ---- Login ----
-loginBtn.addEventListener('click', () => {
-  showToast('🔐 Login page coming soon — this is a demo.');
-});
+if (loginBtn) {
+  loginBtn.addEventListener('click', () => {
+    window.location.href = '/login';
+  });
+}
 
 // ---- Register ----
-registerBtn.addEventListener('click', () => {
-  showToast('📝 Registration will be available soon.');
-});
+if (registerBtn) {
+  registerBtn.addEventListener('click', () => {
+    window.location.href = '/register';
+  });
+}
 
 // ---- How it works (scroll to About/AI section) ----
-learnMoreBtn.addEventListener('click', () => {
-  const aboutSection = document.getElementById('about');
-  if (aboutSection) {
-    aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  showToast('🤖 Scroll down to see how the AI predicts waiting time.');
-});
+if (learnMoreBtn) {
+  learnMoreBtn.addEventListener('click', () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    showToast('🤖 Scroll down to see how the AI predicts waiting time.');
+  });
+}
 
-// ---- See live prediction ----
-seePredictionBtn.addEventListener('click', () => {
-  const demoWait = Math.floor(Math.random() * 5) + 4; // 4–8 minutes
-  showToast(
-    `🤖 AI prediction: current wait is about ${demoWait} minutes (98% confidence).`
-  );
-});
+// ---- See live AI prediction from Flask API ----
+if (seePredictionBtn) {
+  seePredictionBtn.addEventListener('click', async () => {
+    try {
+      const response = await fetch('/api/queue-status');
+      const data = await response.json();
+      showToast(
+        `🤖 AI prediction: ~${data.estimated_wait_minutes} min wait (${data.waiting_count} in queue).`
+      );
+    } catch (error) {
+      showToast('⚠️ Could not reach QueueAI server.');
+    }
+  });
+}
+
+// ---- Generate Token (goes to user dashboard / login) ----
+if (generateTokenBtn) {
+  generateTokenBtn.addEventListener('click', () => {
+    window.location.href = '/dashboard';
+  });
+}
 
 
 /* ------------------------------------------------------------
-   8. DEMO TOKEN GENERATOR
-   Creates a token number like "A-106" and a demo wait time,
-   then shows a toast and updates the live queue card (if present).
+8. SYNC LIVE QUEUE PREVIEW CARD WITH FLASK API
+   Updates the homepage queue stats from /api/queue-status
    ------------------------------------------------------------ */
-let lastTokenNumber = 105; // matches the preview tokens in your HTML
-
-function generateDemoToken() {
-  // Increase the token number
-  lastTokenNumber += 1;
-  const tokenNumber = 'A-' + lastTokenNumber;
-
-  // Random estimated wait between 3 and 10 minutes
-  const waitMinutes = Math.floor(Math.random() * 8) + 3;
-
-  // Random number of people ahead (1–5)
-  const peopleAhead = Math.floor(Math.random() * 5) + 1;
-
-  // Show a friendly toast with the generated token details
-  showToast(
-    `🎫 Token ${tokenNumber} generated! Estimated wait: ~${waitMinutes} min.`
-  );
-
-  // Update the live queue preview values (text only, no HTML changes)
+async function syncLiveQueuePreview() {
   const statValues = document.querySelectorAll('.live-body .queue-stat strong');
-  if (statValues.length >= 4) {
-    statValues[1].textContent = tokenNumber;          // "Your token"
-    statValues[2].textContent = waitMinutes + ' min'; // "Estimated wait"
-    statValues[3].textContent = peopleAhead;          // "People ahead"
+  if (statValues.length < 4) return;
+
+  try {
+    const response = await fetch('/api/queue-status');
+    const data = await response.json();
+
+    statValues[0].textContent = data.now_serving ? '#' + data.now_serving : 'None';
+    statValues[2].textContent = data.estimated_wait_minutes + ' min';
+    statValues[3].textContent = data.waiting_count;
+  } catch (error) {
+    // Keep default placeholder text if offline
   }
 }
 
-generateTokenBtn.addEventListener('click', generateDemoToken);
+syncLiveQueuePreview();

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Console • QueueAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: radial-gradient(circle at top, #151c3b 0%, #090d1e 65%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 2.5rem;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+            background: rgba(9, 13, 30, 0.85);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            display: grid;
+            place-items: center;
+            color: #818cf8;
+        }
+        .admin-pill {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #d8b4fe;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.92rem;
+        }
+        .nav-right a { color: #94a3b8; text-decoration: none; font-weight: 500; }
+        .nav-right a:hover { color: #f8fafc; }
+        .btn-logout {
+            padding: 0.5rem 0.95rem;
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.12);
+            color: #e2e8f0 !important;
+        }
+        .container {
+            max-width: 1020px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: #11162d;
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 14px;
+            padding: 1.4rem;
+        }
+        .metric-card span { color: #94a3b8; font-size: 0.85rem; font-weight: 500; }
+        .metric-card h2 {
+            margin: 0.45rem 0 0;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #818cf8;
+        }
+        .table-card {
+            background: #11162d;
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            font-size: 0.92rem;
+        }
+        th {
+            background: #0b0f22;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        tr:last-child td { border-bottom: none; }
+        .badge {
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-waiting {
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
+            border: 1px solid rgba(234, 179, 8, 0.35);
+        }
+        .badge-serving {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.45);
+        }
+        .btn {
+            padding: 0.48rem 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 0.35rem;
+        }
+        .btn-serve { background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; }
+        .btn-complete { background: #16a34a; color: #fff; }
+        .btn:hover { opacity: 0.9; }
+        @media (max-width: 700px) {
+            .metrics { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <a href="{{ url_for('admin') }}" class="brand">
+            <span class="brand-icon"><i class="fas fa-robot"></i></span>
+            <span>QueueAI</span>
+            <span class="admin-pill">Admin</span>
+        </a>
+        <div class="nav-right">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="metrics">
+            <div class="metric-card">
+                <span>Waiting in Queue</span>
+                <h2>{{ waiting_count }}</h2>
+            </div>
+            <div class="metric-card">
+                <span>Currently Serving</span>
+                <h2>{{ serving_count }}</h2>
+            </div>
+            <div class="metric-card">
+                <span>Completed Tokens</span>
+                <h2>{{ completed_count }}</h2>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Joined At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in queue_list %}
+                    <tr>
+                        <td><strong style="color: #818cf8;">#{{ item['token_number'] }}</strong></td>
+                        <td>
+                            <div>{{ item['name'] }}</div>
+                            <small style="color: #64748b;">{{ item['email'] }}</small>
+                        </td>
+                        <td>{{ item['service_type'] }}</td>
+                        <td>
+                            <span class="badge badge-{{ item['status'] }}">{{ item['status'] }}</span>
+                        </td>
+                        <td style="color: #94a3b8;">{{ item['created_at'] }}</td>
+                        <td>
+                            {% if item['status'] == 'waiting' %}
+                                <form action="{{ url_for('serve_token', queue_id=item['id']) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-serve"><i class="fas fa-bullhorn"></i> Call</button>
+                                </form>
+                            {% endif %}
+                            <form action="{{ url_for('complete_token', queue_id=item['id']) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-complete"><i class="fas fa-check"></i> Complete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
+                            No active tokens in the queue right now.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
