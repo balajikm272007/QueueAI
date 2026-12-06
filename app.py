@@ -4,6 +4,7 @@ from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from ai.prediction import predict_wait_time
+from ai.chatbot import register_chatbot
 
 app = Flask(__name__)
 app.secret_key = "queueai_secret_key_change_me"
@@ -256,6 +257,7 @@ def api_queue_status():
     })
 
 
+register_chatbot(app, get_db)
 if __name__ == "__main__":
     init_db()
     app.run(debug=True)
